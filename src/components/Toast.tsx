@@ -28,7 +28,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const addToast = useCallback(
     (type: ToastType, message: string, title?: string) => {
-      const id = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const id = `${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
       setToasts((prev) => [...prev, { id, type, message, title }]);
 
       // Auto remove after 4.5 seconds

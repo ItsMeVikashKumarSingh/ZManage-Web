@@ -1,5 +1,9 @@
 # ZManage-Web Changelog
 
+## [0.9.6] - 2026-12-05
+### Ecosystem Dependency Upgrade & Legacy Cleanup
+- Upgraded dependencies (vite v8, tailwindcss v4, framer-motion v14, lucide-react v1.86), migrated PostCSS/CSS to @tailwindcss/postcss, and replaced deprecated substr() in Toast.tsx.
+
 ## [0.9.5] - 2026-09-26
 ### Reusable CustomSelect Component & ConfirmModal Cyber-Motion Enhancement
 - **Reusable CustomSelect Component (`src/components/ui/CustomSelect.tsx`)**:
