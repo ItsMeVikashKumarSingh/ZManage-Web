@@ -15,8 +15,8 @@ export interface AssetRecord {
   code: string;
   category: string;
   serial_number: string;
-  condition: 'excellent' | 'good' | 'fair' | 'in_repair';
-  status: 'available' | 'on_shoot' | 'in_use' | 'maintenance' | 'in_repair';
+  condition: 'excellent' | 'good' | 'fair' | 'damaged' | 'in_repair';
+  status: 'available' | 'on_shoot' | 'in_use' | 'maintenance' | 'in_repair' | 'retired' | 'lost';
   purchase_date?: string;
   purchase_cost?: number;
   currency?: string;
@@ -197,7 +197,8 @@ export interface PayoutRecord {
   shift_id?: string;
   amount: number;
   currency: string;
-  status: 'pending' | 'processing' | 'settled' | 'failed';
+  status: 'pending' | 'approved' | 'paid' | 'cancelled' | 'processing' | 'settled' | 'failed';
+  payout_status?: 'pending' | 'approved' | 'paid' | 'cancelled';
   utr_reference?: string;
   settled_at?: string;
   created_at?: string;
@@ -422,6 +423,20 @@ class ApiClient {
       history: AssetHistoryRecord[];
       notes_history?: AssetNoteRecord[];
     }>(`/assets/${id}/history`);
+  }
+
+  async checkoutAsset(id: string, allocation_id?: string) {
+    return await this.request<{ success: boolean; asset: AssetRecord }>(`/assets/${id}/checkout`, {
+      method: 'POST',
+      body: JSON.stringify(allocation_id ? { allocation_id } : {})
+    });
+  }
+
+  async checkinAsset(id: string, data: { condition?: string; return_notes?: string }) {
+    return await this.request<{ success: boolean; asset: AssetRecord }>(`/assets/${id}/checkin`, {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
   }
 
   async addAssetNote(id: string, data: { note: string; condition?: string; action?: string }) {

@@ -1,5 +1,10 @@
 # ZManage-Web Changelog
 
+## [0.9.7] - 2026-12-06
+### Asset Checkout/Check-in & Type Alignment
+- Updated `InventoryView.tsx` to route gear checkout and return inspection through `POST /assets/:id/checkout` and `POST /assets/:id/checkin` instead of `PATCH /assets/:id`.
+- Aligned `AssetRecord` and `PayoutRecord` union types in `src/lib/api.ts` with `ZManage-APIs`.
+
 ## [0.9.6] - 2026-12-05
 ### Ecosystem Dependency Upgrade & Legacy Cleanup
 - Upgraded dependencies (vite v8, tailwindcss v4, framer-motion v14, lucide-react v1.86), migrated PostCSS/CSS to @tailwindcss/postcss, and replaced deprecated substr() in Toast.tsx.

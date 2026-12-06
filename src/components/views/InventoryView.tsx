@@ -71,7 +71,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ initialSubTab = 'a
 
   // Return Inspection Modal State
   const [inspectingAsset, setInspectingAsset] = useState<AssetRecord | null>(null);
-  const [returnCondition, setReturnCondition] = useState<'excellent' | 'good' | 'fair' | 'in_repair'>('excellent');
+  const [returnCondition, setReturnCondition] = useState<'excellent' | 'good' | 'fair' | 'damaged' | 'in_repair'>('excellent');
   const [returnNotes, setReturnNotes] = useState<string>('');
   const [isInspecting, setIsInspecting] = useState<boolean>(false);
 
@@ -238,7 +238,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ initialSubTab = 'a
   };
 
   const handleActionClick = (asset: AssetRecord) => {
-    if (asset.status === 'on_shoot') {
+    if (asset.status === 'on_shoot' || asset.status === 'in_use') {
       setInspectingAsset(asset);
       setReturnCondition(asset.condition || 'excellent');
       setReturnNotes('');
@@ -249,7 +249,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ initialSubTab = 'a
 
   const handleCheckout = async (asset: AssetRecord) => {
     try {
-      await api.updateAsset(asset.id, { status: 'on_shoot' });
+      await api.checkoutAsset(asset.id);
       await loadAssets();
       toast.success('Gear checked out for shoot');
     } catch (err: any) {
@@ -261,11 +261,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ initialSubTab = 'a
     if (!inspectingAsset) return;
     try {
       setIsInspecting(true);
-      const nextStatus = returnCondition === 'in_repair' ? 'maintenance' : 'available';
-      await api.updateAsset(inspectingAsset.id, {
-        status: nextStatus,
+      await api.checkinAsset(inspectingAsset.id, {
         condition: returnCondition,
-        maintenance_notes: returnNotes.trim() ? returnNotes : inspectingAsset.maintenance_notes
+        return_notes: returnNotes.trim() || undefined
       });
       await loadAssets();
       setInspectingAsset(null);
@@ -747,7 +745,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ initialSubTab = 'a
                                 }}
                                 className="w-full px-2.5 py-1.5 rounded-lg hover:bg-paper dark:hover:bg-zinc-800 text-xs font-medium text-charcoal dark:text-zinc-200 flex items-center gap-2 transition cursor-pointer"
                               >
-                                {asset.status === 'available' ? (
+                                {asset.status !== 'on_shoot' && asset.status !== 'in_use' ? (
                                   <>
                                     <Clock className="w-3.5 h-3.5 text-electric shrink-0" />
                                     <span>Check-out Gear</span>
