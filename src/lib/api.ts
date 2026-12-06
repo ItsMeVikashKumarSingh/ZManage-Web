@@ -562,6 +562,30 @@ class ApiClient {
     });
   }
 
+  async updateAllocationStatus(
+    id: string,
+    status: 'tentative' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled'
+  ) {
+    return await this.request<{ success: boolean; allocation: AllocationRecord }>(`/allocations/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status })
+    });
+  }
+
+  async updateShiftAttendance(
+    allocationId: string,
+    shiftId: string,
+    attendance_status: 'scheduled' | 'confirmed' | 'checked_in' | 'wrap_done' | 'no_show'
+  ) {
+    return await this.request<{ success: boolean; shift: any }>(
+      `/allocations/${allocationId}/shifts/${shiftId}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ attendance_status })
+      }
+    );
+  }
+
   async getBookingCandidates() {
     return await this.request<{
       success: boolean;

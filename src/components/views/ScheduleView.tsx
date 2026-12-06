@@ -510,6 +510,22 @@ export const ScheduleView: React.FC = () => {
     }
   };
 
+  const handleTransitionStatus = async (
+    id: string,
+    nextStatus: 'confirmed' | 'in_progress' | 'completed'
+  ) => {
+    try {
+      setDeletingId(id);
+      await api.updateAllocationStatus(id, nextStatus);
+      await loadData();
+      toast.success(`Shoot marked as ${nextStatus.replace('_', ' ')}`);
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to update shoot status');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   const toggleAssetSelect = (id: string) => {
     setNewShoot(prev => ({
       ...prev,
@@ -1310,6 +1326,30 @@ export const ScheduleView: React.FC = () => {
                             title="View Call Sheet"
                           >
                             <FileText className="w-3.5 h-3.5 text-steel dark:text-zinc-400" /> Call Sheet
+                          </button>
+                        )}
+
+                        {!isCancelled && !isBooking && !isCompleted && (
+                          <button
+                            onClick={() =>
+                              handleTransitionStatus(
+                                evt.id,
+                                evt.effectiveStatus === 'tentative'
+                                  ? 'confirmed'
+                                  : evt.effectiveStatus === 'in_progress'
+                                  ? 'completed'
+                                  : 'in_progress'
+                              )
+                            }
+                            disabled={deletingId === evt.id}
+                            className="dub-btn-outline text-xs px-2.5 py-1.5 flex items-center gap-1.5 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/30 cursor-pointer"
+                            title="Advance shoot status"
+                          >
+                            {evt.effectiveStatus === 'tentative'
+                              ? 'Confirm'
+                              : evt.effectiveStatus === 'in_progress'
+                              ? 'Complete'
+                              : 'Start Shoot'}
                           </button>
                         )}
 

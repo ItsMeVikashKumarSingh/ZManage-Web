@@ -1,5 +1,10 @@
 # ZManage-Web Changelog
 
+## [0.9.8] - 2026-12-06
+### Schedule Status UI & Automated Tests
+- Added `updateAllocationStatus` and `updateShiftAttendance` to `src/lib/api.ts` and wired shoot status progression buttons in `ScheduleView.tsx`.
+- Added `npm test` (`tests/stateTransitions.test.mjs`: 2 passing tests).
+
 ## [0.9.7] - 2026-12-06
 ### Asset Checkout/Check-in & Type Alignment
 - Updated `InventoryView.tsx` to route gear checkout and return inspection through `POST /assets/:id/checkout` and `POST /assets/:id/checkin` instead of `PATCH /assets/:id`.
